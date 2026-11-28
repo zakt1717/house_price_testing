@@ -1,43 +1,51 @@
-I wrote project details after the How to Run so you don't have to scroll all the way down and search for it, details should be at the beginning but I'm trying to make it easier to run
-
 # Istanbul Apartment Price Prediction
+
+A machine learning project that predicts apartment prices in Istanbul using Random Forest Regression (Scikit-learn), with automated tests focused on **Metamorphic and Robustness Testing**.
 
 ## TL;DR - How to Run
 
-You need Python 3.12 installed
+You need Python 3.12 installed.
 
-**1. Install the required packages**
+**1. Go to the project folder**
+
+```bash
+cd house_price_github
+```
+
+**2. Install the required packages**
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-**2. Train the model**
+**3. Train the model**
 
 ```bash
 python train.py
 ```
 
-This trains the model, displays the evaluation results and creates the saved model at `results/house_price_model.pkl`.
+This trains the model, displays the evaluation results and creates the saved model at `results/house_price_model.pkl`. Run this step before the tests.
 
-**3. Run all automated tests**
+**4. Run all automated tests**
 
 ```bash
 python -m pytest tests/ -q
 ```
 
-28total trsts 
+Expected result: all 28 tests pass.
 
-**4. Check code coverage**
+**5. Check code coverage**
 
 ```bash
 python -m pip install pytest-cov
 python -m pytest tests/ --cov=src --cov-report=term
 ```
 
-The `src` package has 100% code coverage.
+Expected result: the `src` package has 100% code coverage.
 
-Run these commands from the main project folder.
+> All commands must be run from inside the `house_price_github` folder.
+
+---
 
 ## About the Project
 
@@ -49,22 +57,24 @@ My assigned topic is Metamorphic and Robustness Testing. I used automated tests 
 
 ## Dataset
 
-- Original records: 24,767
-- Records used after cleaning: 24,727
-- Number of input features: 13
-- Target: Apartment price
-- Training records: 19,781
-- Testing records: 4,946
+| Item | Value |
+|---|---:|
+| Original records | 24,767 |
+| Records used after cleaning | 24,727 |
+| Number of input features | 13 |
+| Target | Apartment price |
+| Training records | 19,781 |
+| Testing records | 4,946 |
 
 The dataset was split into 80% training data and 20% testing data.
 
-I removed `price_per_sqm` because it is calculated using the apartment price and could cause data leakage.
-
-I filled missing numerical values with the median and missing categorical values with the most frequent value. Categorical features are converted using OneHotEncoder.
+- I removed `price_per_sqm` because it is calculated from the apartment price and could cause data leakage.
+- Missing numerical values are filled with the median, and missing categorical values with the most frequent value.
+- Categorical features are converted using OneHotEncoder.
 
 ## Model Results
 
-After training, I evaluated the model using the test dataset.
+After training, the model was evaluated on the test dataset.
 
 | Metric | Result |
 |---|---:|
@@ -72,11 +82,11 @@ After training, I evaluated the model using the test dataset.
 | RMSE | 6,364,949.58 TL |
 | R² | 0.7679 |
 
-MAE represents the average absolute prediction error. RMSE gives more weight to larger errors. The R² score shows how well the model explains the differences in apartment prices.
+MAE is the average absolute prediction error. RMSE gives more weight to larger errors. The R² score shows how well the model explains the differences in apartment prices.
 
 ## Testing
 
-The project has 28 automated tests written using pytest. They check the model and the input validation functions.
+The project has 28 automated tests written with pytest. They check the model and the input validation functions.
 
 Some things tested are:
 
@@ -90,15 +100,15 @@ Some things tested are:
 
 The tests use two levels:
 
-1. **Unit tests:** Testing the input validation functions directly.
-2. **Model and integration tests:** Testing the prediction process and how validation works together with the model.
+1. **Unit tests:** testing the input validation functions directly.
+2. **Model and integration tests:** testing the prediction process and how validation works together with the model.
 
 ### Testing Techniques
 
 I used two test design techniques:
 
-- **Boundary Value Analysis:** Testing apartment areas at and around the minimum and maximum allowed limits.
-- **Equivalence Partitioning:** Dividing inputs into valid and invalid groups and checking how each group is handled.
+- **Boundary Value Analysis:** testing apartment areas at and around the minimum and maximum allowed limits.
+- **Equivalence Partitioning:** dividing inputs into valid and invalid groups and checking how each group is handled.
 
 ### Metamorphic Testing
 
@@ -125,35 +135,33 @@ The project includes tests for:
 
 ## Test Results
 
-All 28 automated tests pass successfully.
-
-The `src` package has 100% code coverage.
-
-The tests are divided between `test_model.py` and `test_validation.py`.
+- All 28 automated tests pass.
+- The `src` package has 100% code coverage.
+- The tests are divided between `test_model.py` and `test_validation.py`.
 
 ## Limitations
 
-The model is trained using one apartment dataset, so its predictions may not represent every property in Istanbul accurately. Property prices can also change over time depending on the market and location.
+The model is trained on a single apartment dataset, so its predictions may not represent every property in Istanbul accurately. Property prices can also change over time depending on the market and location.
 
 The robustness tests check selected input conditions, but they cannot guarantee that every possible input will produce an accurate prediction.
 
 ## Project Structure
 
 ```text
-house_price_testing/
+house_price_github/
 ├── data/
 │   └── istanbul_apartment_prices_2026.csv
 ├── notebooks/
 │   └── exploration.ipynb
-├── results/                  #creates when training
+├── results/                  # created when training
 │   └── house_price_model.pkl
 ├── src/
-│   ├── validation.py
-│   └── predict.py
+│   ├── __init__.py
+│   ├── predict.py
+│   └── validation.py
 ├── tests/
 │   ├── test_model.py
 │   └── test_validation.py
-├── train.py
 ├── requirements.txt
-└── README.md
+└── train.py
 ```
